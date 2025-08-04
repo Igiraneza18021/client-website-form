@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Development Questionnaire</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .form-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="url"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .file-upload {
+            margin-top: 5px;
+        }
+        
+        .submit-btn {
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+        
+        .submit-btn:hover {
+            background-color: #2ecc71;
+        }
+        
+        .section-title {
+            font-size: 20px;
+            margin: 30px 0 15px 0;
+            padding-bottom: 5px;
+            border-bottom: 2px solid #eee;
+            color: #2c3e50;
+        }
+        
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        @media (max-width: 600px) {
+            .two-columns {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1>Website Development Questionnaire</h1>
+        <p>Please fill out this form to help us create your perfect website. All fields are required unless marked optional.</p>
+        
+        <form id="websiteForm">
+            <h2 class="section-title">Basic Information</h2>
+            
+            <div class="two-columns">
+                <div class="form-group">
+                    <label for="businessName">Business/Organization Name *</label>
+                    <input type="text" id="businessName" name="businessName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="websiteLanguage">Primary Website Language *</label>
+                    <select id="websiteLanguage" name="websiteLanguage" required>
+                        <option value="">Select a language</option>
+                        <option value="English">English</option>
+                        <option value="French">French</option>
+                        <option value="Kinyarwanda">Kinyarwanda</option>
+                        <option value="Other">Other (please specify)</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="form-group" id="otherLanguageContainer" style="display: none;">
+                <label for="otherLanguage">Please specify language</label>
+                <input type="text" id="otherLanguage" name="otherLanguage">
+            </div>
+            
+            <h2 class="section-title">Contact Information</h2>
+            
+            <div class="two-columns">
+                <div class="form-group">
+                    <label for="phone">Business Phone Number *</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Business Email *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+            </div>
+            
+            <h2 class="section-title">Social Media</h2>
+            
+            <div class="form-group">
+                <label for="facebook">Facebook URL (optional)</label>
+                <input type="url" id="facebook" name="facebook">
+            </div>
+            
+            <div class="form-group">
+                <label for="instagram">Instagram URL (optional)</label>
+                <input type="url" id="instagram" name="instagram">
+            </div>
+            
+            <div class="form-group">
+                <label for="twitter">Twitter/X URL (optional)</label>
+                <input type="url" id="twitter" name="twitter">
+            </div>
+            
+            <div class="form-group">
+                <label for="linkedin">LinkedIn URL (optional)</label>
+                <input type="url" id="linkedin" name="linkedin">
+            </div>
+            
+            <h2 class="section-title">Business Details</h2>
+            
+            <div class="form-group">
+                <label for="mission">Mission Statement *</label>
+                <textarea id="mission" name="mission" required></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="vision">Vision Statement *</label>
+                <textarea id="vision" name="vision" required></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="products">Products/Services (Describe in detail) *</label>
+                <textarea id="products" name="products" required></textarea>
+            </div>
+            
+            <h2 class="section-title">Brand Assets</h2>
+            
+            <div class="form-group">
+                <label for="logo">Business Logo (optional)</label>
+                <input type="file" id="logo" name="logo" class="file-upload" accept="image/*">
+            </div>
+            
+            <div class="form-group">
+                <label for="images">Additional Images (optional)</label>
+                <input type="file" id="images" name="images" class="file-upload" accept="image/*" multiple>
+                <small>You can upload multiple images (product photos, team photos, etc.)</small>
+            </div>
+            
+            <div class="form-group">
+                <label for="brandColors">Brand Colors (optional)</label>
+                <input type="text" id="brandColors" name="brandColors" placeholder="e.g., #2ecc71 (green), #3498db (blue)">
+            </div>
+            
+            <div class="form-group">
+                <label for="additionalInfo">Any Additional Information (optional)</label>
+                <textarea id="additionalInfo" name="additionalInfo"></textarea>
+            </div>
+            
+            <button type="submit" class="submit-btn">Submit Information via WhatsApp</button>
+        </form>
+    </div>
+
+    <script>
+        // Show other language field if "Other" is selected
+        document.getElementById('websiteLanguage').addEventListener('change', function() {
+            const otherLanguageContainer = document.getElementById('otherLanguageContainer');
+            otherLanguageContainer.style.display = this.value === 'Other' ? 'block' : 'none';
+        });
+        
+        // Form submission handler
+        document.getElementById('websiteForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const businessName = document.getElementById('businessName').value;
+            const websiteLanguage = document.getElementById('websiteLanguage').value === 'Other' 
+                ? document.getElementById('otherLanguage').value 
+                : document.getElementById('websiteLanguage').value;
+            const phone = document.getElementById('phone').value;
+            const email = document.getElementById('email').value;
+            const facebook = document.getElementById('facebook').value;
+            const instagram = document.getElementById('instagram').value;
+            const twitter = document.getElementById('twitter').value;
+            const linkedin = document.getElementById('linkedin').value;
+            const mission = document.getElementById('mission').value;
+            const vision = document.getElementById('vision').value;
+            const products = document.getElementById('products').value;
+            const brandColors = document.getElementById('brandColors').value;
+            const additionalInfo = document.getElementById('additionalInfo').value;
+            
+            // Format the message
+            let message = `*New Website Development Request*\n\n`;
+            message += `*Business Name:* ${businessName}\n`;
+            message += `*Primary Language:* ${websiteLanguage}\n`;
+            message += `*Phone:* ${phone}\n`;
+            message += `*Email:* ${email}\n\n`;
+            
+            message += `*Social Media:*\n`;
+            if (facebook) message += `- Facebook: ${facebook}\n`;
+            if (instagram) message += `- Instagram: ${instagram}\n`;
+            if (twitter) message += `- Twitter/X: ${twitter}\n`;
+            if (linkedin) message += `- LinkedIn: ${linkedin}\n\n`;
+            
+            message += `*Mission:* ${mission}\n\n`;
+            message += `*Vision:* ${vision}\n\n`;
+            message += `*Products/Services:* ${products}\n\n`;
+            
+            if (brandColors) message += `*Brand Colors:* ${brandColors}\n`;
+            if (additionalInfo) message += `*Additional Info:* ${additionalInfo}\n`;
+            
+            // Encode the message for WhatsApp URL
+            const encodedMessage = encodeURIComponent(message);
+            
+            // Your WhatsApp number
+            const whatsappNumber = '+250793081660';
+            
+            // Open WhatsApp with the pre-filled message
+            window.open(`https://wa.me/${whatsappNumber}?text=${encodedMessage}`, '_blank');
+            
+            // Reset form
+            this.reset();
+            document.getElementById('otherLanguageContainer').style.display = 'none';
+            
+            // Show confirmation (you could replace this with a more elegant notification)
+            alert('Thank you! Your information has been prepared for WhatsApp. Please check your WhatsApp to send it.');
+        });
+    </script>
+</body>
+</html>
